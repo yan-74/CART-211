@@ -21,6 +21,13 @@ function Scenario() {
         return <Navigate to="/scenario/1" replace />
     }
 
+    const statLabels = {
+        revenue: 'Revenue',
+        userTraffic: 'User Traffic',
+        userSatisfaction: 'User Satisfaction',
+        investorTrust: 'Investor Trust',
+    }
+
     return(
         <div className="scenario-page">
             <p>THE BOARD MEETING</p>
@@ -31,13 +38,37 @@ function Scenario() {
 
             <p>Choose how to respond to the situation.</p>
             <div className="answers">
-                <Link to={nextDestination} onClick={() => {game.updateStats({revenue: stats.revenue + 10, userTraffic: stats.userTraffic + 10, userSatisfaction: stats.userSatisfaction - 5})}}><span>Add Google Search Ads: <hr/>Revenue <span className="positive">+10</span>, User Traffic <span className="positive">+10</span>, User Satisfaction <span className="negative">-5</span></span></Link>
-
-                <Link to={nextDestination} onClick={() => {game.updateStats({revenue: stats.revenue - 20, userSatisfaction: stats.userSatisfaction + 25, investorTrust: stats.investorTrust - 20})}}><span>Invest In Platform Features: <hr/>Revenue <span className="negative">-20</span>, User Satisfaction <span className="positive">+25</span>, InvestorTrust <span className="negative">-20</span></span></Link>
-
-                <Link to={nextDestination} onClick={() => {game.updateStats({revenue: stats.revenue + 30, userSatisfaction: stats.userSatisfaction - 20, investorTrust: stats.investorTrust + 20})}}><span>Focus On Ad Targeting Infrastructure: <hr/>Revenue <span className="positive">+30</span>, User Satisfaction <span className="negative">-20</span>, Investor Trust <span className="positive">+20</span></span></Link>
-
-                <Link to={nextDestination} onClick={() => {game.updateStats({revenue: stats.revenue - 10, userSatisfaction: stats.userSatisfaction - 10, investorTrust: stats.investorTrust - 10})}}><span>Take A Break: <hr/>Revenue <span className="negative">-10</span>, User Satisfaction <span className="negative">-10</span>, Investor Trust <span className="negative">-10</span></span></Link>
+                {scenario.choices.map((choice) => (
+                    <Link
+                        key={choice.label}
+                        to={nextDestination}
+                        onClick={() => {
+                            const updatedStats = Object.fromEntries(
+                                Object.entries(choice.effects).map(([stat, change]) => [
+                                    stat,
+                                    stats[stat] + change,
+                                ]),
+                            )
+                            game.updateStats(updatedStats)
+                        }}
+                    >
+                        <span>
+                            {choice.label}
+                            <hr />
+                            {choice.description}
+                            <hr />
+                            {Object.entries(choice.effects).map(([stat, change]) => (
+                                <span key={stat}>
+                                    {statLabels[stat]}{' '}
+                                    <span className={change > 0 ? 'positive' : 'negative'}>
+                                        {change > 0 ? '+' : ''}{change}
+                                    </span>
+                                    {' '}
+                                </span>
+                            ))}
+                        </span>
+                    </Link>
+                ))}
             </div>
         </div>
     )
