@@ -17,32 +17,29 @@ export function GameProvider({ children }) {
         statsHistory: [{ scenario: 1, ...initialStats }],
     })
 
-    function updateStats(changes) {
-        setGameState((currentState) => {
-            const clampedChanges = Object.fromEntries(
-                Object.entries(changes).map(([stat, value]) => [
-                    stat,
-                    Math.min(100, Math.max(0, value)),
-                ]),
+    function updateStats(effects) {
+    setGameState((currentState) => {
+        const nextStats = { ...currentState.stats }
+
+        Object.entries(effects).forEach(([stat, change]) => {
+            nextStats[stat] = Math.min(
+                100,
+                Math.max(0, currentState.stats[stat] + change),
             )
-            /* merge the current stats with the clamped changes to create the next stats */
-            const nextStats = {
-                ...currentState.stats,
-                ...clampedChanges,
-            }
-            /* return the new game state with updated stats and updated history */
-            return {
-                stats: nextStats,
-                statsHistory: [
-                    ...currentState.statsHistory,
-                    {
-                        scenario: currentState.statsHistory.length + 1,
-                        ...nextStats,
-                    },
-                ],
-            }
         })
-    }
+
+        return {
+            stats: nextStats,
+            statsHistory: [
+                ...currentState.statsHistory,
+                {
+                    scenario: currentState.statsHistory.length + 1,
+                    ...nextStats,
+                },
+            ],
+        }
+    })
+}
 
     function resetGame() {
         setGameState({
