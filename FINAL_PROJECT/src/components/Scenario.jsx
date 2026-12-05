@@ -1,12 +1,19 @@
 import './Scenario.css'
-import { Link, Navigate, useParams } from 'react-router-dom'
-import { useContext } from 'react'
+import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { useContext, useState } from 'react'
 import { GameContext } from './gameContext.js'
 import scenarios from './data/scenarios.js'
 import Dashboard from './Dashboard.jsx'
 
 function Scenario() {
     const { scenarioId } = useParams()
+    const location = useLocation()
+    const navigate = useNavigate()
+    /* Stores previous scenario ID */
+    const [dismissedScenarioId, setDismissedScenarioId] = useState(null)
+    /* Show overlay if navigating from previous scenario and not dismissed yet */
+    const showOverlay = Boolean(location.state?.showOverlay)
+        && dismissedScenarioId !== scenarioId
     const game = useContext(GameContext)
     const stats = game.stats
     const scenario = scenarios[Number(scenarioId) - 1]
@@ -15,6 +22,14 @@ function Scenario() {
     const nextDestination = nextScenarioId <= scenarios.length
         ? `/scenario/${nextScenarioId}`
         : '/finish'
+
+    /* on answer click, update stats and navigate to next scenario while updating the showOverlay state */
+    function handleChoice(choice) {
+        game.updateStats(choice.effects)
+        navigate(nextDestination, {
+            state: { showOverlay: nextScenarioId <= scenarios.length },
+        })
+    }
 
     /* If the scenario doesn't exist, redirect to the first scenario */
     if (!scenario) {
@@ -39,12 +54,10 @@ function Scenario() {
             <p>Choose how to respond to the situation.</p>
             <div className="answers">
                 {scenario.choices.map((choice) => (
-                    <Link
+                    <button
                         key={choice.label}
-                        to={nextDestination}
-                        onClick={() => {
-                            game.updateStats(choice.effects)
-                        }}
+                        type="button"
+                        onClick={() => handleChoice(choice)}
                     >
                         <span>
                             {choice.label}
@@ -61,9 +74,28 @@ function Scenario() {
                                 </span>
                             ))}
                         </span>
-                    </Link>
+                    </button>
                 ))}
             </div>
+            {showOverlay && (
+                <div
+                    className="scenario-overlay"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="scenario-overlay-title"
+                >
+                    <h2 id="scenario-overlay-title">{scenario.title}</h2>
+                    <p>{scenario.text}</p>
+                    <button
+                        type="button"
+                        autoFocus
+                        /* Dismiss the overlay and allow the user to continue */
+                        onClick={() => setDismissedScenarioId(scenarioId)}
+                    >
+                        Continue
+                    </button>
+                </div>
+            )}
         </div>
     )
 }
