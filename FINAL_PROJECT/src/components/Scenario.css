@@ -15,6 +15,27 @@
     margin: 0;
 }
 
+.scenario-title-button {
+    display: inline-block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    letter-spacing: inherit;
+    transition: transform 150ms ease-out;
+}
+
+.scenario-title-button:hover {
+    transform: translateY(-3px);
+}
+
+.scenario-title-button:focus-visible {
+    outline: 2px solid #e8f1ff;
+    outline-offset: 3px;
+}
+
 .answers {
     display: grid;
     grid-template-columns: repeat(4, minmax(10rem, 1fr));

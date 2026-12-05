@@ -11,9 +11,12 @@ function Scenario() {
     const navigate = useNavigate()
     /* Stores previous scenario ID */
     const [dismissedScenarioId, setDismissedScenarioId] = useState(null)
+    const [overlayManuallyOpened, setOverlayManuallyOpened] = useState(false)
     /* Show overlay if navigating from previous scenario and not dismissed yet */
-    const showOverlay = Boolean(location.state?.showOverlay)
+    const showOverlay = (
+        Boolean(location.state?.showOverlay)
         && dismissedScenarioId !== scenarioId
+    ) || overlayManuallyOpened
     const game = useContext(GameContext)
     const stats = game.stats
     const scenario = scenarios[Number(scenarioId) - 1]
@@ -46,8 +49,15 @@ function Scenario() {
     return(
         <div className="scenario-page">
             <p>THE BOARD MEETING</p>
-            <h1>{scenario.title}</h1>
-            <p>{scenario.text}</p>
+            <h1>
+                <button
+                    type="button"
+                    className="scenario-title-button"
+                    onClick={() => setOverlayManuallyOpened(true)}
+                >
+                    {scenario.title}
+                </button>
+            </h1>
         
             <Dashboard stats={stats} statsHistory={game.statsHistory} />
 
@@ -90,7 +100,10 @@ function Scenario() {
                         type="button"
                         autoFocus
                         /* Dismiss the overlay and allow the user to continue */
-                        onClick={() => setDismissedScenarioId(scenarioId)}
+                        onClick={() => {
+                            setDismissedScenarioId(scenarioId)
+                            setOverlayManuallyOpened(false)
+                        }}
                     >
                         Continue
                     </button>
