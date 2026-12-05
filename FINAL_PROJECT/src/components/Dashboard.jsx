@@ -63,18 +63,7 @@ function Dashboard({ stats, statsHistory }) {
         maintainAspectRatio: false,
         plugins: {
             legend: {
-                position: 'bottom',
-                labels: {
-                    usePointStyle: true,
-                    pointStyle: 'circle',
-                    boxWidth: 8,
-                    boxHeight: 8,
-                    color: '#263240',
-                    font: {
-                        family: 'VT323, monospace',
-                        size: 15,
-                    }
-                },
+                display: false,
             },
         },
         scales: {

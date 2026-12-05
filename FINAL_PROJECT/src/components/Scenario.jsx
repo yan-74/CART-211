@@ -43,13 +43,7 @@ function Scenario() {
                         key={choice.label}
                         to={nextDestination}
                         onClick={() => {
-                            const updatedStats = Object.fromEntries(
-                                Object.entries(choice.effects).map(([stat, change]) => [
-                                    stat,
-                                    stats[stat] + change,
-                                ]),
-                            )
-                            game.updateStats(updatedStats)
+                            game.updateStats(choice.effects)
                         }}
                     >
                         <span>
