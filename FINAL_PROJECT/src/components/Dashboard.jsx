@@ -159,10 +159,10 @@ function Dashboard({ stats, statsHistory, departmentMessages }) {
                         >
                             <div className="message_header">
                                 <h4>{name}</h4>
-                                <p className="message_time">9:55 am</p>
+                                <p className="message_time">{departmentMessages[key]?.time}</p>
                             </div>
                             {departmentMessages[key] && (
-                                <p>{departmentMessages[key]}</p>
+                                <p>{departmentMessages[key].message}</p>
                             )}
                         </div>
                     ))}
