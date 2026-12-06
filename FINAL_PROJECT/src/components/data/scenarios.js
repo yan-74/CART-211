@@ -53,7 +53,7 @@ const scenarios = [
             finance: 'The advertiser\'s offer is considerably higher than what we\'re currently earning from these partnerships. I\'d recommend taking a closer look before we turn it down.',
             investorRelations: 'The board will want to know why we\'re passing up such a lucrative offer. At the same time, we need to be careful about the kind of risks we\'re taking.',
             product: 'Sharing more user data could create problems down the line. If we\'re going to pursue this, I\'d prefer we invest in our own analytics tools first.',
-            marketing: 'Advertisers are asking for more detailed audience information, and some are already looking at competitors who can provide it. We risk losing their business if we can\'t keep up.',
+            marketing: 'Advertisers want more detailed audience information, and some are looking at competitors who can provide it. We risk losing their business if we can\'t keep up.',
         },
         text: 'Major advertisers are requesting more detailed information about users to improve their campaign performance. They are willing to pay us significantly more for access to these insights, but the company must decide how much user data it is willing to give away.',
         choices: [
@@ -98,10 +98,10 @@ const scenarios = [
     {
         title: 'Meeting 3',
         departmentMessages: {
-            finance: 'Our user acquisition costs have been rising, but the number of new sign-ups hasn\'t kept pace. We need to be more careful about where we\'re spending our marketing budget.',
+            finance: 'Our user acquisition costs are rising, but the number of new sign-ups hasn\'t kept pace. We need to be more careful about where we\'re spending our marketing budget.',
             investorRelations: 'Investors have started asking why our user numbers have plateaued. We need to show that we still have room to grow.',
-            product: 'We\'re putting a lot of effort into attracting new users, but not enough into keeping the ones we already have. I\'d like to see more resources go toward improving the platform.',
-            marketing: 'Our current campaigns aren\'t bringing in enough new users. We should consider expanding into new markets or giving existing users a reason to invite their friends.',
+            product: 'We\'re putting a lot of effort into attracting new users, but not enough into keeping existing ones. I\'d like to see more resources go toward improving the platform.',
+            marketing: 'Our campaigns aren\'t bringing in enough new users. We should consider expanding into new markets or giving existing users a reason to invite their friends.',
         },
         text: 'The platform is struggling to attract new users. Existing users are still active, but growth has slowed considerably. The marketing department proposes several ways to expand the platform\'s reach.',
         choices: [
@@ -146,9 +146,9 @@ const scenarios = [
     {
         title: 'Meeting 4',
         departmentMessages: {
-            finance: 'Users are spending less time on the platform, and that\'s starting to affect our advertising revenue. We need to address this before advertisers start pulling their budgets.',
+            finance: 'Users are spending less time on the platform, and that\'s affecting our advertising revenue. We need to address this before advertisers start pulling their budgets.',
             investorRelations: 'The latest engagement figures aren\'t what shareholders want to see. The board is expecting us to explain how we plan to reverse the decline.',
-            product: 'We\'ve noticed users aren\'t finding as much content worth coming back for. I think we should look at improving recommendations and content discovery before making bigger changes.',
+            product: 'We\'ve noticed users aren\'t finding as much content worth coming back for. We should look at improving recommendations and content discovery before other changes.',
             marketing: "Advertisers are beginning to ask questions about our declining engagement numbers. We need to give them a reason to keep investing in the platform.",
         },
         text: 'The latest analytics report shows that users are spending less time on the platform. Advertisers are concerned about declining engagement, and the company risks losing advertising revenue. The product team believes the platform needs a major change.',
@@ -196,7 +196,7 @@ const scenarios = [
         departmentMessages: {
             finance: "Our competitor is attracting advertisers we used to work with. We need to decide whether it's worth spending more to catch up or finding another way to compete.",
             investorRelations: "Shareholders are concerned about losing our position in the market. They're expecting management to make a move rather than wait for things to get worse.",
-            product: "The competitor has been releasing features that our users have been asking us for. We should focus on what we're missing instead of blindly copying everything they do.",
+            product: "The competitor has been releasing features that our users have been asking us for. We should focus on what we're missing instead of just copying everything they do.",
             marketing: "Their brand is getting more attention, and we're starting to lose ground. We need to give users and advertisers a reason to choose us.",
         },
         text: 'A competing platform has launched several successful features and is attracting both possible new users and advertisers. Investors want the company to respond before it begins to loses its position in the market.',
@@ -242,7 +242,7 @@ const scenarios = [
     {
         title: 'Meeting 6',
         departmentMessages: {
-            finance: "Complaints about tracking and advertising are becoming harder to ignore. We should consider whether the revenue we're making is worth the risk of losing users and advertisers.",
+            finance: "Complaints about tracking and advertising are becoming harder to ignore. We should consider whether the revenue is worth the risk of losing users and advertisers.",
             investorRelations: "Shareholders are asking how we're handling the recent backlash. We need to make sure our response doesn't create even more uncertainty.",
             product: "We're getting more complaints about how user data is collected and used. I think we need to give users more control over their information.",
             marketing: "The negative coverage is starting to affect how people see the company. A public statement alone won't fix this if our actual practices don't change.",

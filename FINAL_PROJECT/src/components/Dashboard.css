@@ -1,5 +1,5 @@
 .dashboard {
-    width: min(100%, 75rem);
+    width: min(100%, 80rem);
     box-sizing: border-box;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(18rem, 1fr);
@@ -175,16 +175,20 @@ hr {
     background: #edf1f4;
 }
 
-.department_normal {
-    border-left: 3px solid #38ffb3;
+.department_finance {
+    border-left: 3px solid #f5c542;
 }
 
-.department_warning {
-    border-left: 3px solid #ffc14d;
-}
-
-.department_critical {
+.department_investorRelations {
     border-left: 3px solid #ff5d8f;
+}
+
+.department_product {
+    border-left: 3px solid #aeb2ff;
+}
+
+.department_marketing {
+    border-left: 3px solid #4de3ff;
 }
 
 .message_item h4 {

@@ -155,7 +155,7 @@ function Dashboard({ stats, statsHistory, departmentMessages }) {
                     {departments.map(({ key, name }) => (
                         <div
                             key={key}
-                            className={`message_item department_${departmentSeverities[key]}`}
+                            className={`message_item department_${key}`}
                         >
                             <div className="message_header">
                                 <h4>{name}</h4>
