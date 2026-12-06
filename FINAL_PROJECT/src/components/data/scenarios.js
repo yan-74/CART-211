@@ -1,11 +1,16 @@
 const scenarios = [
     {
         title: 'Meeting 1',
+        departmentMessages: {
+            finance: 'Revenue has fallen for the second consecutive quarter. We need to find new ways to bring in money or reduce our operating costs.',
+            investorRelations: 'Several shareholders have raised concerns about our declining revenue. The board will expect a clear plan to turn things around.',
+            product: 'We\'ve been holding back on several product improvements to control spending. I think continued cuts will make it harder to keep users around.',
+            marketing: 'Our current audience isn\'t generating enough revenue to support our growth targets. We should look at new advertising partnerships and ways to reach more users.',
+        },
         text: 'Revenue has been declining for two consecutive quarters. Investors are beginning to question the company\'s business model, and the finance department warns that current revenue streams may not be sustainable. What will be your first choice as CEO?',
         choices: [
             {
                 label: 'Invest in Advanced Ad Targeting',
-                description: 'Improve advertising technology to attract higher-paying advertisers. Revenue may take time to improve, but investors see future potential.',
                 effects: {
                     revenue: -5,
                     investorTrust: 15,
@@ -15,7 +20,6 @@ const scenarios = [
             },
             {
                 label: 'Increase Monetization',
-                description: 'Introduce more frequent ads and additional sponsored content to generate immediate revenue.',
                 effects: {
                     revenue: 15,
                     investorTrust: 5,
@@ -25,7 +29,6 @@ const scenarios = [
             },
             {
                 label: 'Introduce a Premium Subscription',
-                description: ' — Offer an ad-free experience and exclusive features for paying users.',
                 effects: {
                     revenue: 10,
                     investorTrust: 5,
@@ -35,7 +38,6 @@ const scenarios = [
             },
             {
                 label: 'Reduce Operating Costs',
-                description: 'Cut expenses and delay non-essential projects to improve profitability without changing the platform experience.',
                 effects: {
                     revenue: 5,
                     investorTrust: -10,
@@ -47,11 +49,16 @@ const scenarios = [
     },
     {
         title: 'Meeting 2',
+        departmentMessages: {
+            finance: 'The advertiser\'s offer is considerably higher than what we\'re currently earning from these partnerships. I\'d recommend taking a closer look before we turn it down.',
+            investorRelations: 'The board will want to know why we\'re passing up such a lucrative offer. At the same time, we need to be careful about the kind of risks we\'re taking.',
+            product: 'Sharing more user data could create problems down the line. If we\'re going to pursue this, I\'d prefer we invest in our own analytics tools first.',
+            marketing: 'Advertisers are asking for more detailed audience information, and some are already looking at competitors who can provide it. We risk losing their business if we can\'t keep up.',
+        },
         text: 'Major advertisers are requesting more detailed information about users to improve their campaign performance. They are willing to pay us significantly more for access to these insights, but the company must decide how much user data it is willing to give away.',
         choices: [
             {
                 label: 'Sell Detailed User Insights',
-                description: 'Give advertisers access to more detailed behavioural data.',
                 effects: {
                     revenue: 15,
                     investorTrust: 10,
@@ -60,8 +67,7 @@ const scenarios = [
                 },
             },
             {
-                label: 'Develop Internal Analytics',
-                description: 'Invest in analytics tools to improve advertising performance without directly sharing identifiable user information.',
+                label: 'Develop Internal Analytics Tools',
                 effects: {
                     revenue: -5,
                     investorTrust: 10,
@@ -71,7 +77,6 @@ const scenarios = [
             },
             {
                 label: 'Offer Anonymized Data',
-                description: 'Provide advertisers with aggregated user trends and insights.',
                 effects: {
                     revenue: 5,
                     investorTrust: 5,
@@ -81,11 +86,10 @@ const scenarios = [
             },
             {
                 label: 'Reject the Proposal',
-                description: 'Refuse the partnership and focus on other sources of revenue.',
                 effects: {
                     revenue: -10,
                     investorTrust: -15,
-                    userSatisfaction: 10,
+                    userSatisfaction: 15,
                     userTraffic: 5,
                 },
             },
@@ -93,11 +97,16 @@ const scenarios = [
     },
     {
         title: 'Meeting 3',
+        departmentMessages: {
+            finance: 'Our user acquisition costs have been rising, but the number of new sign-ups hasn\'t kept pace. We need to be more careful about where we\'re spending our marketing budget.',
+            investorRelations: 'Investors have started asking why our user numbers have plateaued. We need to show that we still have room to grow.',
+            product: 'We\'re putting a lot of effort into attracting new users, but not enough into keeping the ones we already have. I\'d like to see more resources go toward improving the platform.',
+            marketing: 'Our current campaigns aren\'t bringing in enough new users. We should consider expanding into new markets or giving existing users a reason to invite their friends.',
+        },
         text: 'The platform is struggling to attract new users. Existing users are still active, but growth has slowed considerably. The marketing department proposes several ways to expand the platform\'s reach.',
         choices: [
             {
                 label: 'Launch an Aggressive Marketing Campaign',
-                description: 'Spend heavily on advertising and promotions to attract new users.',
                 effects: {
                     revenue: -15,
                     investorTrust: 5,
@@ -107,7 +116,6 @@ const scenarios = [
             },
             {
                 label: 'Introduce Referral Incentives.',
-                description: 'Reward existing users for bringing friends onto the platform',
                 effects: {
                     revenue: -5,
                     investorTrust: 5,
@@ -117,7 +125,6 @@ const scenarios = [
             },
             {
                 label: 'Expand Into New Markets',
-                description: 'Invest in adapting the platform for new regions and audiences.',
                 effects: {
                     revenue: -10,
                     investorTrust: 10,
@@ -127,7 +134,6 @@ const scenarios = [
             },
             {
                 label: 'Focus on Existing Users',
-                description: 'Invest in features and improvements that encourage current users to remain active.',
                 effects: {
                     revenue: -5,
                     investorTrust: -5,
@@ -139,11 +145,16 @@ const scenarios = [
     },
     {
         title: 'Meeting 4',
+        departmentMessages: {
+            finance: 'Users are spending less time on the platform, and that\'s starting to affect our advertising revenue. We need to address this before advertisers start pulling their budgets.',
+            investorRelations: 'The latest engagement figures aren\'t what shareholders want to see. The board is expecting us to explain how we plan to reverse the decline.',
+            product: 'We\'ve noticed users aren\'t finding as much content worth coming back for. I think we should look at improving recommendations and content discovery before making bigger changes.',
+            marketing: "Advertisers are beginning to ask questions about our declining engagement numbers. We need to give them a reason to keep investing in the platform.",
+        },
         text: 'The latest analytics report shows that users are spending less time on the platform. Advertisers are concerned about declining engagement, and the company risks losing advertising revenue. The product team believes the platform needs a major change.',
         choices: [
             {
                 label: 'Optimize the Recommendation Algorithm',
-                description: 'Prioritize content predicted to keep users engaged for longer, even if it means showing content they would not normally seek out.',
                 effects: {
                     revenue: 10,
                     investorTrust: 15,
@@ -152,8 +163,7 @@ const scenarios = [
                 },
             },
             {
-                label: 'Improve Content Discovery',
-                description: 'Make it easier for users to find content that genuinely interests them.',
+                label: 'Improve User Content Discovery',
                 effects: {
                     revenue: 5,
                     investorTrust: 0,
@@ -163,7 +173,6 @@ const scenarios = [
             },
             {
                 label: 'Introduce Engagement Rewards',
-                description: 'Give users incentives to return frequently and interact with the platform.',
                 effects: {
                     revenue: 0,
                     investorTrust: 5,
@@ -172,8 +181,7 @@ const scenarios = [
                 },
             },
             {
-                label: 'Redesign the Platform',
-                description: 'Invest in usability and performance improvements, even if they do not immediately increase time spent.',
+                label: 'Invest in Platform Improvements',
                 effects: {
                     revenue: -10,
                     investorTrust: -5,
@@ -185,11 +193,16 @@ const scenarios = [
     },
     {
         title: 'Meeting 5',
+        departmentMessages: {
+            finance: "Our competitor is attracting advertisers we used to work with. We need to decide whether it's worth spending more to catch up or finding another way to compete.",
+            investorRelations: "Shareholders are concerned about losing our position in the market. They're expecting management to make a move rather than wait for things to get worse.",
+            product: "The competitor has been releasing features that our users have been asking us for. We should focus on what we're missing instead of blindly copying everything they do.",
+            marketing: "Their brand is getting more attention, and we're starting to lose ground. We need to give users and advertisers a reason to choose us.",
+        },
         text: 'A competing platform has launched several successful features and is attracting both possible new users and advertisers. Investors want the company to respond before it begins to loses its position in the market.',
         choices: [
             {
                 label: 'Copy the Competitor\'s Strategy',
-                description: 'Adopt similar monetization and engagement techniques to compete directly.',
                 effects: {
                     revenue: 5,
                     investorTrust: 10,
@@ -199,7 +212,6 @@ const scenarios = [
             },
             {
                 label: 'Invest in Unique Features',
-                description: 'Differentiate the platform through original features and a better user experience.',
                 effects: {
                     revenue: -10,
                     investorTrust: -5,
@@ -209,7 +221,6 @@ const scenarios = [
             },
             {
                 label: 'Acquire a Smaller Platform',
-                description: 'Expand the company\'s audience and capabilities through an acquisition.',
                 effects: {
                     revenue: -15,
                     investorTrust: 15,
@@ -219,7 +230,6 @@ const scenarios = [
             },
             {
                 label: 'Form an Advertising Partnership',
-                description: 'Secure new advertisers and partnerships to strengthen the company\'s financial position.',
                 effects: {
                     revenue: 15,
                     investorTrust: 10,
@@ -231,11 +241,16 @@ const scenarios = [
     },
     {
         title: 'Meeting 6',
+        departmentMessages: {
+            finance: "Complaints about tracking and advertising are becoming harder to ignore. We should consider whether the revenue we're making is worth the risk of losing users and advertisers.",
+            investorRelations: "Shareholders are asking how we're handling the recent backlash. We need to make sure our response doesn't create even more uncertainty.",
+            product: "We're getting more complaints about how user data is collected and used. I think we need to give users more control over their information.",
+            marketing: "The negative coverage is starting to affect how people see the company. A public statement alone won't fix this if our actual practices don't change.",
+        },
         text: 'User complaints about tracking, advertising, and recent platform changes are increasing. Public criticism is growing, and some users are beginning to leave due to lack of trust. The company must decide how to respond to them.',
         choices: [
             {
                 label: 'Introduce Greater Transparency',
-                description: 'Improve advertising technology to attract higher-paying advertisers. Revenue may take time to improve, but investors see future potential.',
                 effects: {
                     revenue: -10,
                     investorTrust: 15,
@@ -245,7 +260,6 @@ const scenarios = [
             },
             {
                 label: 'Reduce Tracking and Advertising',
-                description: 'Limit data collection and reduce intrusive advertising, accepting a short-term financial cost.',
                 effects: {
                     revenue: -10,
                     investorTrust: -15,
@@ -255,7 +269,6 @@ const scenarios = [
             },
             {
                 label: 'Launch a Public Relations Campaign',
-                description: 'Spend money to improve the company\'s public image and reassure users.',
                 effects: {
                     revenue: -10,
                     investorTrust: 10,
@@ -264,8 +277,7 @@ const scenarios = [
                 },
             },
             {
-                label: 'Maintain Current Practices',
-                description: 'Avoid making changes that could disrupt profitable operations, and wait for criticism to settle.',
+                label: 'Maintain Current Practices & Wait',
                 effects: {
                     revenue: 10,
                     investorTrust: 15,
@@ -277,11 +289,16 @@ const scenarios = [
     },
     {
         title: 'Meeting 7',
+        departmentMessages: {
+            finance: "The board wants faster growth, but expanding too quickly could put pressure on our finances. We need to decide how much we're willing to spend to get there.",
+            investorRelations: "Some of our larger shareholders are getting impatient with the current pace. They're looking for a more ambitious plan for the next few quarters.",
+            product: "We've already delayed several development projects to meet our financial targets. If we keep doing that, we'll eventually fall behind.",
+            marketing: "We have opportunities to reach new audiences, but our current budget limits what we can do. More investment would let us push into new markets.",
+        },
         text: 'The company has grown steadily, but investors are dissatisfied with its pace and expecting more. They are demanding a more ambitious strategy and questioning whether management is making enough progress.',
         choices: [
             {
-                label: 'Pursue Aggresive Expansion',
-                description: 'Invest heavily in new markets, infrastructure, and user acquisition.',
+                label: 'Pursue Aggressive Infrastructure Expansion',
                 effects: {
                     revenue: -15,
                     investorTrust: 15,
@@ -290,24 +307,21 @@ const scenarios = [
                 },
             },
             {
-                label: 'Maximize Short-Term Profits',
-                description: 'Prioritize monetization and reduce investment in long-term projects.',
+                label: 'Maximize Monetization of Short-Term Profits',
                 effects: {revenue: 15  ,
                     investorTrust: 10,
                     userSatisfaction: -10,
                     userTraffic: -5,},
             },
             {
-                label: 'Invest in Long-Term Development',
-                description: 'Focus on product improvements and sustainable business growth, even if results take time.',
+                label: 'Invest in Long-Term ProductDevelopment',
                 effects: {revenue: -10,
                     investorTrust: -10,
                     userSatisfaction: 15,
                     userTraffic: 5,},
             },
             {
-                label: 'Return Profits to Investors',
-                description: 'Prioritize dividends and financial returns instead of pursuing major expansion.',
+                label: 'Prioritize Dividends and Financial Returns',
                 effects: {revenue: 10,
                     investorTrust: 5,
                     userSatisfaction: 0,
@@ -317,19 +331,23 @@ const scenarios = [
     },
     {
         title: 'Meeting 8',
+        departmentMessages: {
+            finance: "Advertising has been our main source of income for years, but relying on it so heavily makes us vulnerable. We should consider whether it's time to diversify.",
+            investorRelations: "The board wants to know what kind of company we're trying to build. We need a direction that shareholders can actually commit to.",
+            product: "We've spent years making decisions based on engagement and growth targets. I'd like the next phase of development to focus more on what users actually want.",
+            marketing: "Whatever direction we choose will change how people see this company. We need to be clear about what we're offering users and advertisers going forward.",
+        },
         text: 'After several quarters of difficult decisions, the company has reached an important turning point. Some departments believe the current business model is working, while others warn that continued reliance on advertising and user data could create long-term problems. The board asks management to define the company\'s future direction.',
         choices: [
             {
-                label: 'Double Down on Advertising',
-                description: 'Make advertising and behavioural targeting the central pillars of the business.',
+                label: 'Focus on Advertising and Data Collection',
                 effects: {revenue: -10,
                     investorTrust: 15,
                     userSatisfaction: -10,
                     userTraffic: 15,},
             },
             {
-                label: 'Transition Towards Subscriptions',
-                description: 'Reduce dependence on advertising by introducing paid services and premium features.',
+                label: 'Transition Towards Subscriptions For Revenue',
                 effects: {revenue: 15,
                     investorTrust: 10,
                     userSatisfaction: -15,
@@ -337,7 +355,6 @@ const scenarios = [
             },
             {
                 label: 'Build a Data-Driven Platform',
-                description: 'Invest in analytics and personalization to improve the platform and create new commercial opportunities.',
                 effects: {revenue: -5,
                     investorTrust: 5,
                     userSatisfaction: -5,
@@ -345,7 +362,6 @@ const scenarios = [
             },
             {
                 label: 'Pursued a Balanced Model',
-                description: 'Diversify revenue streams while investing in user experience and responsible data practices.',
                 effects: {revenue: 10,
                     investorTrust: -5,
                     userSatisfaction: 15,

@@ -59,7 +59,11 @@ function Scenario() {
                 </button>
             </h1>
         
-            <Dashboard stats={stats} statsHistory={game.statsHistory} />
+            <Dashboard
+                stats={stats}
+                statsHistory={game.statsHistory}
+                departmentMessages={scenario.departmentMessages}
+            />
 
             <p>Choose how to respond to the situation.</p>
             <div className="answers">
@@ -71,8 +75,6 @@ function Scenario() {
                     >
                         <span>
                             {choice.label}
-                            <hr />
-                            {choice.description}
                             <hr />
                             {Object.entries(choice.effects).map(([stat, change]) => (
                                 <span key={stat}>

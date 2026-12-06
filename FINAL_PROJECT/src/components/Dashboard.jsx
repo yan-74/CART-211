@@ -1,5 +1,8 @@
 import './Dashboard.css'
-import { getCompanyOutlook, getDepartmentSeverities } from './data/companyStatus.js'
+import {
+  getCompanyOutlook,
+  getDepartmentSeverities,
+} from './data/companyStatus.js'
 /* CHART CODE REFERENCED FROM: https://github.com/reactchartjs/react-chartjs-2/blob/master/sandboxes/line/default/App.tsx */
 import {
   Chart as ChartJS,
@@ -23,7 +26,7 @@ ChartJS.register(
   Legend
 );
 
-function Dashboard({ stats, statsHistory }) {
+function Dashboard({ stats, statsHistory, departmentMessages }) {
     /* chart settings and data */
     const chartData = {
         labels: statsHistory.map((point) => `S${point.scenario}`),
@@ -99,6 +102,12 @@ function Dashboard({ stats, statsHistory }) {
     /* get the company status based on the current stats */
     const companyStatus = getCompanyOutlook(stats)
     const departmentSeverities = getDepartmentSeverities(stats)
+    const departments = [
+        { key: 'finance', name: 'Finance' },
+        { key: 'investorRelations', name: 'Investor Relations' },
+        { key: 'product', name: 'Product' },
+        { key: 'marketing', name: 'Marketing' },
+    ]
 
     return (
         <div className="dashboard">
@@ -143,34 +152,20 @@ function Dashboard({ stats, statsHistory }) {
                 <hr></hr>
                 <div className="message_board">
                     <p>DEPARTMENT MESSAGES</p>
-                    <div className={`message_item department_${departmentSeverities.finance}`}>
-                        <div className="message_header">
-                            <h4>Finance</h4>
-                            <p className="message_time">9:55 am</p>
+                    {departments.map(({ key, name }) => (
+                        <div
+                            key={key}
+                            className={`message_item department_${departmentSeverities[key]}`}
+                        >
+                            <div className="message_header">
+                                <h4>{name}</h4>
+                                <p className="message_time">9:55 am</p>
+                            </div>
+                            {departmentMessages[key] && (
+                                <p>{departmentMessages[key]}</p>
+                            )}
                         </div>
-                        <p>We need to improve our social media presence.</p>
-                    </div>
-                    <div className={`message_item department_${departmentSeverities.investorRelations}`}>
-                        <div className="message_header">
-                            <h4>Investor Relations</h4>
-                            <p className="message_time">9:55 am</p>
-                        </div>
-                        <p>We need to improve our social media presence.</p>
-                    </div>
-                    <div className={`message_item department_${departmentSeverities.product}`}>
-                        <div className="message_header">
-                            <h4>Product</h4>    
-                            <p className="message_time">9:55 am</p>
-                        </div>
-                        <p>We need to improve our social media presence.</p>
-                    </div>
-                    <div className={`message_item department_${departmentSeverities.marketing}`}>
-                        <div className="message_header">
-                            <h4>Marketing</h4>
-                            <p className="message_time">9:55 am</p>
-                        </div>
-                        <p>We need to improve our social media presence.</p>
-                    </div>
+                    ))}
                 </div>
             </div>
         </div>
