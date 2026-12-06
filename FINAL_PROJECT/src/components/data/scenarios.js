@@ -115,7 +115,7 @@ const scenarios = [
                 },
             },
             {
-                label: 'Introduce Referral Incentives.',
+                label: 'Introduce Referral Incentives',
                 effects: {
                     revenue: -5,
                     investorTrust: 5,

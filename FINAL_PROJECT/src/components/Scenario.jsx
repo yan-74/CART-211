@@ -74,7 +74,7 @@ function Scenario() {
                         onClick={() => handleChoice(choice)}
                     >
                         <span>
-                            {choice.label}
+                            <b>{choice.label}</b>
                             <hr />
                             {Object.entries(choice.effects).map(([stat, change]) => (
                                 <span key={stat}>

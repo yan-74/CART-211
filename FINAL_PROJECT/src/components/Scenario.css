@@ -85,6 +85,11 @@
     font-weight: 600;
 }
 
+b{
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
 /* Overlay styling */
 
 .scenario-overlay {
