@@ -162,6 +162,7 @@ function Dashboard({ stats, statsHistory, departmentMessages }) {
                     </div>
                     <Line data={chartData} options={chartOptions} />
                 </div>
+                <hr id="bottom_divider"></hr>
             </div>
             <div className="dashboard-right">
                 <div className="company_outlook">

@@ -20,12 +20,12 @@
 
 .start-page footer {
     position: absolute;
-    right: 2rem;
+    right: 1rem;
     bottom: 1rem;
-    left: 2rem;
+    left: 1rem;
     color: rgba(232, 241, 255, 0.7);
     font-family: "VT323", monospace;
-    font-size: 18px;
+    font-size: clamp(0.9rem, 2vw, 1.125rem);
     text-align: center;
 }
 
@@ -33,17 +33,17 @@
     width: 0;
     overflow: hidden;
     margin: 0;
-    font-size: 100px;
+    font-size: clamp(2.25rem, 8vw, 6.25rem);
     border-right: 0.15em solid #e8f1ff;
     white-space: nowrap;
     animation:
-        start-typing 1.5s steps(16, end) forwards,
+        start-typing 1.5s steps(17, end) forwards,
         start-blink-caret 1s step-end infinite;
 }
 
 @keyframes start-typing {
     from { width: 0 }
-    to { width: 15ch }
+    to { width: 17ch }
 }
 
 @keyframes start-blink-caret {
@@ -53,12 +53,14 @@
 
 .start-page p {
     margin: 0 0 1rem;
-    font-size: 25px;
+    max-width: 52rem;
+    font-size: clamp(1.125rem, 2vw, 1.5625rem);
+    line-height: 1.35;
 }
 
 .start-page a {
     display: inline-block;
-    padding: 1.5rem 2.5rem;
+    padding: clamp(0.9rem, 2.5vw, 1.5rem) clamp(1.25rem, 4vw, 2.5rem);
     border: 2px solid #edf1f5;
     border-radius: 0.35rem;
     background: #dfe4e8;
@@ -67,7 +69,7 @@
     font-weight: 400;
     font-family: "VT323", monospace;
     font-style: normal;
-    font-size: 24px;
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
     transition: transform 120ms ease, box-shadow 120ms ease;
     box-shadow:
         0 5px 0 #9aa5ae,
@@ -83,4 +85,43 @@
         inset 0 2px 0 rgba(255, 255, 255, 0.9),
         inset 0 -2px 0 rgba(92, 103, 114, 0.2);
     transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .start-page {
+        gap: 1.25rem;
+        padding: 1.5rem 1rem 4rem;
+    }
+
+    .start-page h1 {
+        font-size: clamp(2rem, 9vw, 3rem);
+    }
+
+    .start-page p {
+        max-width: 34rem;
+    }
+
+    .start-page a {
+        min-height: 48px;
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .start-page footer {
+        bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+}
+
+@media (max-height: 560px) {
+    .start-page {
+        justify-content: flex-start;
+        padding-top: 1.5rem;
+    }
+
+    .start-page footer {
+        position: static;
+        margin-top: auto;
+    }
 }

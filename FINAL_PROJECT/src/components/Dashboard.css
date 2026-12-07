@@ -2,7 +2,7 @@
     width: min(100%, 80rem);
     box-sizing: border-box;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 1fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: 1.5rem;
     border: 1px solid #edf1f5;
     border-radius: 0.35rem;
@@ -107,6 +107,7 @@
 .dashboard-right {
     display: grid;
     gap: 1rem;
+    min-width: 0;
 }
 
 .dashboard-left {
@@ -122,6 +123,7 @@
 .line_chart{
     position: relative;
     height: 14.5rem;
+    min-width: 0;
 }
 
 .dashboard p {
@@ -315,6 +317,8 @@ hr {
 .message_header {
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
 }
 
 .message_header h4 {
@@ -325,6 +329,7 @@ hr {
     margin: 0;
     color: #64717d;
     font-size: 14px;
+    flex-shrink: 0;
 
 }
 
@@ -332,4 +337,65 @@ hr {
     color: #263240;
     font-size: 17px;
     line-height: 1.05;
+}
+
+#bottom_divider {
+    margin-top: 1.5rem;
+}
+
+@media (max-width: 860px) {
+    .dashboard {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+        padding: 1.5rem;
+    }
+
+    .dashboard-left,
+    .dashboard-right {
+        gap: 0.85rem;
+    }
+
+    .line_chart {
+        height: 13rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .dashboard {
+        gap: 1rem;
+        padding: 1rem;
+        margin: 0.5rem auto 1rem;
+    }
+
+    .dashboard p {
+        font-size: 21px;
+    }
+
+    .dashboard_heading {
+        gap: 0.35rem;
+    }
+
+    .dashboard_heading img {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .line_chart {
+        height: 11rem;
+    }
+
+    .message_item {
+        padding: 0.55rem 0.6rem;
+    }
+
+    .message_item p {
+        font-size: 16px;
+        line-height: 1.1;
+    }
+}
+
+@media (max-height: 640px) and (min-width: 861px) {
+    .line_chart {
+        height: 11rem;
+    }
 }
