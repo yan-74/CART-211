@@ -7,6 +7,16 @@ import { getDepartmentSeverities } from './data/companyStatus.js'
 function Finish() {
     const game = useContext(GameContext)
     const stats = game.stats
+    const getChangeFromInitial = (value) => {
+        const change = value - 50
+        return `${change > 0 ? "+" : ""}${change}% from initial value`
+    }
+    const statChanges = {
+        revenue: getChangeFromInitial(stats.revenue),
+        investorTrust: getChangeFromInitial(stats.investorTrust),
+        userSatisfaction: getChangeFromInitial(stats.userSatisfaction),
+        userTraffic: getChangeFromInitial(stats.userTraffic),
+    }
     const departmentSeverities = getDepartmentSeverities(game.stats)
     let ending;
     
@@ -64,21 +74,25 @@ function Finish() {
                         <label htmlFor="revenue">Revenue</label>
                         <progress id="revenue" value={stats.revenue} min="0" max="100" />
                         <span>{stats.revenue}%</span>
+                        <span className="finish-stat-change">{statChanges.revenue}</span>
                     </div>
                     <div className="finish-stat">
                         <label htmlFor="investor-trust">Investor Trust</label>
                         <progress id="investor-trust" value={stats.investorTrust} min="0" max="100" />
                         <span>{stats.investorTrust}%</span>
+                        <span className="finish-stat-change">{statChanges.investorTrust}</span>
                     </div>
                     <div className="finish-stat">
                         <label htmlFor="user-satisfaction">User Satisfaction</label>
                         <progress id="user-satisfaction" value={stats.userSatisfaction} min="0" max="100" />
                         <span>{stats.userSatisfaction}%</span>
+                        <span className="finish-stat-change">{statChanges.userSatisfaction}</span>
                     </div>
                     <div className="finish-stat">
                         <label htmlFor="user-traffic">User Traffic</label>
                         <progress id="user-traffic" value={stats.userTraffic} min="0" max="100" />
                         <span>{stats.userTraffic}%</span>
+                        <span className="finish-stat-change">{statChanges.userTraffic}</span>
                     </div>
                 </div>
             </div>

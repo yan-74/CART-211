@@ -64,7 +64,7 @@
     padding: 1.5rem 2rem;
     border: 1px solid #c6c0b4;
     border-radius: 0;
-    background-color: #f2efe6;
+    background-color: #f3f2ef;
     background-image: repeating-linear-gradient(
         0deg,
         rgba(38, 50, 64, 0.012) 0 1px,
@@ -116,13 +116,13 @@
 
 .finish-stat {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) auto auto;
     gap: 0.5rem;
     align-items: center;
 }
 
 .finish-stat label {
-    grid-column: 1;
+    grid-column: 1 / -1;
     font-size: 20px;
     text-align: center;
     color: #263240;
@@ -138,14 +138,44 @@
     accent-color: #4de3ff;
 }
 
-.finish-stat span {
-    grid-column: 1;
+/* select direct span children of .finish-stat that do not have the class .finish-stat-change */
+.finish-stat > span:not(.finish-stat-change) {
+    grid-column: 2;
     font-size: 20px;
     text-align: center;
     color: #263240;
     font-family: "VT323", monospace;
     font-weight: 400;
     font-style: normal;
+}
+
+.finish-stat-change {
+    grid-column: 3;
+    color: #59636d;
+    font-family: "VT323", monospace;
+    font-size: 18px;
+    white-space: nowrap;
+    text-align: right;
+}
+
+
+@media (max-width: 520px) {
+    .finish-stat {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .finish-stat > span:not(.finish-stat-change) {
+        grid-column: 1;
+        text-align: left;
+    }
+
+    .finish-stat progress {
+        grid-column: 1 / -1;
+    }
+
+    .finish-stat-change {
+        grid-column: 2;
+    }
 }
 
 .finish-page a {
