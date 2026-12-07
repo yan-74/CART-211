@@ -129,7 +129,10 @@ function Dashboard({ stats, statsHistory, departmentMessages }) {
         <div className={`dashboard${hasWarning ? ' dashboard_warning dashboard_glitch' : ''}${hasCritical ? ' dashboard_critical dashboard_critical_glitch' : ''}`}>
             <div className="dashboard-left">
                 <div className="bar_chart">
-                    <p>COMPANY PERFORMANCE</p>
+                    <div className="dashboard_heading">
+                        <p>COMPANY PERFORMANCE</p>
+                        {hasCritical && <img src={cautionImage} alt="" aria-hidden="true" />}
+                    </div>
                     <div className="stat">
                         <label htmlFor="revenue">Revenue</label>
                         <progress id="revenue" value={stats.revenue} min="0" max="100" />
@@ -153,17 +156,19 @@ function Dashboard({ stats, statsHistory, departmentMessages }) {
                 </div>
                 <hr></hr>
                 <div className="line_chart">
-                    <p>PERFORMANCE HISTORY</p>
+                    <div className="dashboard_heading">
+                        <p>PERFORMANCE HISTORY</p>
+                        {hasCritical && <img src={cautionImage} alt="" aria-hidden="true" />}
+                    </div>
                     <Line data={chartData} options={chartOptions} />
                 </div>
             </div>
             <div className="dashboard-right">
                 <div className="company_outlook">
-                    <div className="company_outlook_heading">
+                    <div className="dashboard_heading">
                         <p>COMPANY OUTLOOK</p>
-                        {companyStatus.severity === 'warning' && (
-                            <img src={cautionImage} alt="Caution" />
-                        )}
+                        {hasWarning && <img src={cautionImage} alt="" aria-hidden="true" />}
+                        {hasCritical && <img src={cautionImage} alt="" aria-hidden="true" />}
                     </div>
                     <div className={`outlook_${companyStatus.severity}`} id="status_card">
                         <h3 className="status_text">Current Status: {companyStatus.title}</h3>
@@ -172,7 +177,10 @@ function Dashboard({ stats, statsHistory, departmentMessages }) {
                 </div>
                 <hr></hr>
                 <div className="message_board">
-                    <p>DEPARTMENT MESSAGES</p>
+                    <div className="dashboard_heading">
+                        <p>DEPARTMENT MESSAGES</p>
+                        {hasCritical && <img src={cautionImage} alt="" aria-hidden="true" />}
+                    </div>
                     {departments.map(({ key, name }) => (
                         <div
                             key={key}

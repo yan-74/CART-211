@@ -58,11 +58,12 @@ function Scenario() {
         <div className="scenario-page">
             <div className="tv-frame" aria-hidden="true">
                 <div className={`tv-display${companySeverity === 'warning' ? ' tv-display_warning' : companySeverity === 'critical' ? ' tv-display_critical' : ''}`}>
-                    {companySeverity === 'critical' ? (
+                    {companySeverity === 'critical' && (
                         <img className="tv-camera tv-camera_critical" src={cameraImage} alt="" />
-                    ) : (
+                    )}
+                    {companySeverity === 'warning' && (
                         <video
-                            className={`tv-video${companySeverity === 'warning' ? ' tv-video_warning' : ''}`}
+                            className="tv-video tv-video_warning"
                             src={tvVideo}
                             autoPlay
                             loop

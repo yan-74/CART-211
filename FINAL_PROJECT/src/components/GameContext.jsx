@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { GameContext } from './gameContext.js'
 
 const initialStats = {
-    revenue: 10,
+    revenue: 50,
     investorTrust: 50,
     userSatisfaction: 50,
     userTraffic: 50,

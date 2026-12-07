@@ -53,7 +53,9 @@
 }
 
 .dashboard_critical_glitch {
-    animation: dashboard-critical-glitch 6s steps(1, end) infinite;
+    animation:
+        dashboard-critical-glitch 6s steps(1, end) infinite,
+        dashboard-critical-glow 1.5s ease-in-out infinite alternate;
 }
 
 @keyframes dashboard-critical-glitch {
@@ -79,6 +81,18 @@
 
     92% {
         translate: 0 0;
+    }
+}
+
+@keyframes dashboard-critical-glow {
+    from {
+        box-shadow:
+            0 0 5px 1px rgba(196, 63, 107, 0.2);
+    }
+
+    to {
+        box-shadow:
+            0 0 24px 7px rgba(248, 43, 60, 0.637);
     }
 }
 
@@ -193,18 +207,18 @@ hr {
     min-width: 0;
 }
 
-.company_outlook_heading {
+.dashboard_heading {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 0.4rem;
 }
 
-.company_outlook_heading p {
+.dashboard_heading p {
     margin: 0;
 }
 
-.company_outlook_heading img {
+.dashboard_heading img {
     width: 2rem;
     height: 2rem;
     object-fit: contain;
@@ -262,7 +276,7 @@ hr {
     gap: 0.55rem;
 }
 
-.message_board > p {
+.message_board > .dashboard_heading {
     margin-bottom: 0.1rem;
 }
 
