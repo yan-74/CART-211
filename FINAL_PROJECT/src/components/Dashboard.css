@@ -16,6 +16,11 @@
         inset -2px -2px 0 rgba(132, 143, 153, 0.55);
 }
 
+.dashboard_warning {
+    border-color: #d6a00c;
+    border-width: 2px;
+}
+
 .dashboard-left,
 .dashboard-right {
     display: grid;
@@ -89,10 +94,12 @@ hr {
 
 .stat_warning {
     color: #b48600;
+    font-weight: bold;
 }
 
 .stat_critical {
     color: #c43f6b;
+     font-weight: bold;
 }
 
 #revenue{
@@ -116,6 +123,30 @@ hr {
 .company_outlook,
 .message_board {
     min-width: 0;
+}
+
+.company_outlook_heading {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+}
+
+.company_outlook_heading p {
+    margin: 0;
+}
+
+.company_outlook_heading img {
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+    animation: caution-blink 2s steps(1, end) infinite;
+}
+
+@keyframes caution-blink {
+    50% {
+        opacity: 0;
+    }
 }
 
 #status_card {

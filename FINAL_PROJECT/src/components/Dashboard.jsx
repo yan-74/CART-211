@@ -1,4 +1,5 @@
 import './Dashboard.css'
+import cautionImage from '../assets/caution.png'
 import {
   getCompanyOutlook,
   getDepartmentSeverities,
@@ -27,9 +28,14 @@ ChartJS.register(
 );
 
 function Dashboard({ stats, statsHistory, departmentMessages }) {
+    /* get the company status based on the current stats */
+    const companyStatus = getCompanyOutlook(stats)
+    const departmentSeverities = getDepartmentSeverities(stats)
+    const hasWarning = Object.values(departmentSeverities).some((severity) => severity === 'warning')
+
     /* chart settings and data */
     const chartData = {
-        labels: statsHistory.map((point) => `S${point.scenario}`),
+        labels: statsHistory.map((point) => `M${point.scenario}`),
         datasets: [
             {
                 label: 'Revenue',
@@ -86,11 +92,23 @@ function Dashboard({ stats, statsHistory, departmentMessages }) {
                 min: 0,
                 max: 100,
                 ticks: {
-                    color: '#263240',
-                    font: {
+                    color: (context) => {
+                        if (context.tick?.value === 40 && companyStatus.severity === 'warning') {
+                            return '#b48600'
+                        }
+                        if (context.tick?.value === 20 && companyStatus.severity === 'critical') {
+                            return '#c43f6b'
+                        }
+                        return '#263240'
+                    },
+                    font: (context) => ({
                         family: 'VT323',
                         size: 20,
-                    },
+                        weight: (
+                            (context.tick?.value === 40 && companyStatus.severity === 'warning')
+                            || (context.tick?.value === 20 && companyStatus.severity === 'critical')
+                        ) ? 'bold' : 'normal',
+                    }),
                 },
                 grid: {
                     color: 'rgba(38, 50, 64, 0.5)',
@@ -99,9 +117,6 @@ function Dashboard({ stats, statsHistory, departmentMessages }) {
         },
     }
 
-    /* get the company status based on the current stats */
-    const companyStatus = getCompanyOutlook(stats)
-    const departmentSeverities = getDepartmentSeverities(stats)
     const departments = [
         { key: 'finance', name: 'Finance' },
         { key: 'investorRelations', name: 'Investor Relations' },
@@ -110,7 +125,7 @@ function Dashboard({ stats, statsHistory, departmentMessages }) {
     ]
 
     return (
-        <div className="dashboard">
+        <div className={`dashboard${hasWarning ? ' dashboard_warning' : ''}`}>
             <div className="dashboard-left">
                 <div className="bar_chart">
                     <p>COMPANY PERFORMANCE</p>
@@ -143,7 +158,12 @@ function Dashboard({ stats, statsHistory, departmentMessages }) {
             </div>
             <div className="dashboard-right">
                 <div className="company_outlook">
-                    <p>COMPANY OUTLOOK</p>
+                    <div className="company_outlook_heading">
+                        <p>COMPANY OUTLOOK</p>
+                        {companyStatus.severity === 'warning' && (
+                            <img src={cautionImage} alt="Caution" />
+                        )}
+                    </div>
                     <div className={`outlook_${companyStatus.severity}`} id="status_card">
                         <h3 className="status_text">Current Status: {companyStatus.title}</h3>
                         <p>{companyStatus.message}</p>

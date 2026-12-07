@@ -1,5 +1,14 @@
 body {
   background-color: #1e293d;
+  transition: background-color 300ms ease;
+}
+
+body:has(#status_card.outlook_warning) {
+  background-color: #1d2533;
+}
+
+body:has(#status_card.outlook_critical) {
+  background-color: #16191d;
 }
 
 #root {

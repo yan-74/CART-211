@@ -8,6 +8,14 @@
     gap: 1rem;
     padding: 2rem;
     box-sizing: border-box;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            rgba(232, 241, 255, 0.025) 0,
+            rgba(232, 241, 255, 0.025) 3px,
+            transparent 1px,
+            transparent 10px
+        );
 }
 
 .start-page footer {
@@ -15,8 +23,6 @@
     right: 2rem;
     bottom: 1rem;
     left: 2rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid rgba(232, 241, 255, 0.3);
     color: rgba(232, 241, 255, 0.7);
     font-family: "VT323", monospace;
     font-size: 18px;
