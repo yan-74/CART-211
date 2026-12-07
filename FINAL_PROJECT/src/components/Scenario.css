@@ -29,17 +29,36 @@
     height: 100%;
     overflow: hidden;
     background-color: #17283c;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.tv-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tv-display::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
     background-image: repeating-linear-gradient(
         0deg,
         transparent 0 2px,
         rgba(232, 241, 255, 0.08) 2px 4px
     );
-    pointer-events: none;
-    z-index: 10;
 }
 
 .tv-display_warning {
     animation: tv-flicker 3s steps(1, end) infinite;
+}
+
+.tv-video_warning {
+    animation: video-flicker 3s steps(1, end) infinite;
 }
 
 @keyframes tv-flicker {
@@ -67,6 +86,15 @@
     }
     95%{
         opacity: 0.8;
+    }
+}
+
+@keyframes video-flicker{
+    0%, 15%{
+        opacity: 1;
+    }
+    16%, 100%{
+        opacity: 0;
     }
 }
 

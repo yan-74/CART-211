@@ -4,6 +4,7 @@ import { useContext, useState } from 'react'
 import { GameContext } from './gameContext.js'
 import scenarios from './data/scenarios.js'
 import Dashboard from './Dashboard.jsx'
+import tvVideo from '../assets/156-135737598_tiny.mp4'
 import {
     getCompanyOutlook,
     getDepartmentSeverities,
@@ -60,7 +61,16 @@ function Scenario() {
     return(
         <div className="scenario-page">
             <div className="tv-frame" aria-hidden="true">
-                <div className={`tv-display${companySeverity === 'warning' ? ' tv-display_warning' : ''}`} />
+                <div className={`tv-display${companySeverity === 'warning' ? ' tv-display_warning' : ''}`}>
+                    <video
+                        className={`tv-video${companySeverity === 'warning' ? ' tv-video_warning' : ''}`}
+                        src={tvVideo}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                    />
+                </div>
             </div>
             <p>THE BOARD MEETING</p>
             <h1>
