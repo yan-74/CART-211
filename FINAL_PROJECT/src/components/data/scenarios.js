@@ -12,7 +12,7 @@ const scenarios = [
             {
                 label: 'Invest in Advanced Ad Targeting',
                 effects: {
-                    revenue: -5,
+                    revenue: -10,
                     investorTrust: 15,
                     userSatisfaction: -5,
                     userTraffic: 0,
@@ -24,14 +24,14 @@ const scenarios = [
                     revenue: 15,
                     investorTrust: 5,
                     userSatisfaction: -15,
-                    userTraffic: -5,
+                    userTraffic: -10,
                 },
             },
             {
                 label: 'Introduce a Premium Subscription',
                 effects: {
                     revenue: 10,
-                    investorTrust: 5,
+                    investorTrust: 0,
                     userSatisfaction: -5,
                     userTraffic: -10,
                 },
@@ -63,13 +63,13 @@ const scenarios = [
                     revenue: 15,
                     investorTrust: 10,
                     userSatisfaction: -15,
-                    userTraffic: -5,
+                    userTraffic: -10,
                 },
             },
             {
                 label: 'Develop Internal Analytics Tools',
                 effects: {
-                    revenue: -5,
+                    revenue: -10,
                     investorTrust: 10,
                     userSatisfaction: -5,
                     userTraffic: 5,
@@ -81,7 +81,7 @@ const scenarios = [
                     revenue: 5,
                     investorTrust: 5,
                     userSatisfaction: -5,
-                    userTraffic: -5,
+                    userTraffic: -10,
                 },
             },
             {
@@ -117,7 +117,7 @@ const scenarios = [
             {
                 label: 'Introduce Referral Incentives',
                 effects: {
-                    revenue: -5,
+                    revenue: -10,
                     investorTrust: 5,
                     userSatisfaction: -5,
                     userTraffic: 10,
@@ -126,10 +126,10 @@ const scenarios = [
             {
                 label: 'Expand Into New Markets',
                 effects: {
-                    revenue: -10,
-                    investorTrust: 10,
+                    revenue: 10,
+                    investorTrust: -10,
                     userSatisfaction: -5,
-                    userTraffic: 10,
+                    userTraffic: 5,
                 },
             },
             {
@@ -156,8 +156,8 @@ const scenarios = [
             {
                 label: 'Optimize the Recommendation Algorithm',
                 effects: {
-                    revenue: 10,
-                    investorTrust: 15,
+                    revenue: 5,
+                    investorTrust: 10,
                     userSatisfaction: -10,
                     userTraffic: -5,
                 },
@@ -166,7 +166,7 @@ const scenarios = [
                 label: 'Improve User Content Discovery',
                 effects: {
                     revenue: -5,
-                    investorTrust: 0,
+                    investorTrust: -5,
                     userSatisfaction: 10,
                     userTraffic: 5,
                 },
@@ -174,9 +174,9 @@ const scenarios = [
             {
                 label: 'Introduce Engagement Rewards',
                 effects: {
-                    revenue: 0,
+                    revenue: -5,
                     investorTrust: 5,
-                    userSatisfaction: -5,
+                    userSatisfaction: -10,
                     userTraffic: 15,
                 },
             },
@@ -184,7 +184,7 @@ const scenarios = [
                 label: 'Invest in Platform Improvements',
                 effects: {
                     revenue: -10,
-                    investorTrust: -5,
+                    investorTrust: -15,
                     userSatisfaction: 15,
                     userTraffic: 5,
                 },
@@ -207,7 +207,7 @@ const scenarios = [
                     revenue: 10,
                     investorTrust: -5,
                     userSatisfaction: -10,
-                    userTraffic: -5,
+                    userTraffic: 5,
                 },
             },
             {
@@ -215,7 +215,7 @@ const scenarios = [
                 effects: {
                     revenue: -10,
                     investorTrust: -5,
-                    userSatisfaction: 15,
+                    userSatisfaction: 10,
                     userTraffic: 5,
                 },
             },
@@ -302,21 +302,21 @@ const scenarios = [
                 effects: {
                     revenue: -15,
                     investorTrust: 15,
-                    userSatisfaction: -5,
+                    userSatisfaction: -10,
                     userTraffic: 10,
                 },
             },
             {
                 label: 'Maximize Monetization of Short-Term Profits',
                 effects: {revenue: 15  ,
-                    investorTrust: 10,
+                    investorTrust: 5,
                     userSatisfaction: -10,
                     userTraffic: -5,},
             },
             {
-                label: 'Invest in Long-Term ProductDevelopment',
+                label: 'Invest in Long-Term Product Development',
                 effects: {revenue: -10,
-                    investorTrust: -10,
+                    investorTrust: -15,
                     userSatisfaction: 15,
                     userTraffic: 5,},
             },
@@ -325,7 +325,7 @@ const scenarios = [
                 effects: {revenue: 10,
                     investorTrust: 5,
                     userSatisfaction: -5,
-                    userTraffic: -5,},
+                    userTraffic: -10,},
             },
         ],
     },
@@ -341,7 +341,7 @@ const scenarios = [
         choices: [
             {
                 label: 'Focus on Advertising and Data Collection',
-                effects: {revenue: -15,
+                effects: {revenue: -10,
                     investorTrust: 15,
                     userSatisfaction: -15,
                     userTraffic: -5,},
@@ -354,18 +354,18 @@ const scenarios = [
                     userTraffic: -15,},
             },
             {
-                label: 'Build a Data-Driven Platform',
-                effects: {revenue: 5,
-                    investorTrust: 10,
-                    userSatisfaction: -10,
-                    userTraffic: -5,},
+                label: 'Commit to a User-Centric Model',
+                effects: {revenue: -10,
+                    investorTrust: -15,
+                    userSatisfaction: 15,
+                    userTraffic: 5,},
             },
             {
                 label: 'Pursued a Balanced Model',
-                effects: {revenue: -10,
-                    investorTrust: -5,
-                    userSatisfaction: 15,
-                    userTraffic: 5,},
+                effects: {revenue: 10,
+                    investorTrust: -10,
+                    userSatisfaction: 5,
+                    userTraffic: -10,},
             },
         ],
     },
