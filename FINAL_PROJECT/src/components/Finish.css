@@ -9,12 +9,102 @@
     box-sizing: border-box;
 }
 
+.finish-page h1,
+.finish-page h2 {
+    width: 0;
+    overflow: hidden;
+    margin: 0;
+    border-right: 0.15em solid #e8f1ff;
+    white-space: nowrap;
+}
+
 .finish-page h1 {
-    margin: 0; 
+    animation:
+        finish-typing-company 1.5s steps(14, end) forwards,
+        finish-blink-caret 1s step-end infinite;
+}
+
+.finish-page h2 {
+    animation:
+        finish-typing-review 1.5s steps(22, end) forwards,
+        finish-blink-caret 1s step-end infinite;
+    animation-delay: 1.5s, 0s;
+}
+
+@keyframes finish-typing-company {
+    from { width: 0 }
+    to { width: 14ch }
+}
+
+@keyframes finish-typing-review {
+    from { width: 0 }
+    to { width: 22ch }
+}
+
+@keyframes finish-blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: #e8f1ff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .finish-page h1,
+    .finish-page h2 {
+        width: auto;
+        border-right: 0;
+        animation: none;
+    }
+}
+
+.finish-ending-card {
+    width: min(100%, 56rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem 2rem;
+    border: 1px solid #c6c0b4;
+    border-radius: 0;
+    background-color: #f2efe6;
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgba(38, 50, 64, 0.012) 0 1px,
+        transparent 1px 4px
+    );
+    box-shadow:
+        2px 3px 0 rgba(214, 209, 198, 0.8),
+        0 18px 30px rgba(7, 13, 22, 0.35);
+}
+
+.finish-ending-title {
+    margin: 0;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 400;
+    text-align: center;
+}
+
+.finish-ending-title_normal {
+    color: #18754d;
+}
+
+.finish-ending-title_warning {
+    color: #8a6100;
+}
+
+.finish-ending-title_critical {
+    color: #a82f57;
 }
 
 .finish-page p {
-    margin: 0 0 1rem;
+    margin: 1rem 15rem;
+}
+
+.finish-ending-card p {
+    max-width: 52rem;
+    margin: 0.25rem 0;
+    color: #263240;
+    line-height: 1.3;
+    text-align: center;
 }
 
 .finish-stats {
@@ -35,7 +125,7 @@
     grid-column: 1;
     font-size: 20px;
     text-align: center;
-    color: #e8f1ff;
+    color: #263240;
     font-family: "VT323", monospace;
     font-weight: 400;
     font-style: normal;
@@ -52,7 +142,7 @@
     grid-column: 1;
     font-size: 20px;
     text-align: center;
-    color: #e8f1ff;
+    color: #263240;
     font-family: "VT323", monospace;
     font-weight: 400;
     font-style: normal;
