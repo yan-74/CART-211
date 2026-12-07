@@ -32,6 +32,7 @@ function Dashboard({ stats, statsHistory, departmentMessages }) {
     const companyStatus = getCompanyOutlook(stats)
     const departmentSeverities = getDepartmentSeverities(stats)
     const hasWarning = Object.values(departmentSeverities).some((severity) => severity === 'warning')
+    const hasCritical = Object.values(departmentSeverities).some((severity) => severity === 'critical')
 
     /* chart settings and data */
     const chartData = {
@@ -125,7 +126,7 @@ function Dashboard({ stats, statsHistory, departmentMessages }) {
     ]
 
     return (
-        <div className={`dashboard${hasWarning ? ' dashboard_warning dashboard_glitch' : ''}`}>
+        <div className={`dashboard${hasWarning ? ' dashboard_warning dashboard_glitch' : ''}${hasCritical ? ' dashboard_critical dashboard_critical_glitch' : ''}`}>
             <div className="dashboard-left">
                 <div className="bar_chart">
                     <p>COMPANY PERFORMANCE</p>

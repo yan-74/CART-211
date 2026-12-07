@@ -5,10 +5,8 @@ import { GameContext } from './gameContext.js'
 import scenarios from './data/scenarios.js'
 import Dashboard from './Dashboard.jsx'
 import tvVideo from '../assets/156-135737598_tiny.mp4'
-import {
-    getCompanyOutlook,
-    getDepartmentSeverities,
-} from './data/companyStatus.js'
+import cameraImage from '../assets/camera.png'
+import { getCompanyOutlook } from './data/companyStatus.js'
 
 function Scenario() {
     const { scenarioId } = useParams()
@@ -28,8 +26,6 @@ function Scenario() {
     const game = useContext(GameContext)
     const stats = game.stats
     const companySeverity = getCompanyOutlook(stats).severity
-    const hasDepartmentWarning = Object.values(getDepartmentSeverities(stats))
-        .some((severity) => severity === 'warning')
     
     const scenario = scenarios[Number(scenarioId) - 1]
     const nextScenarioId = Number(scenarioId) + 1
@@ -61,17 +57,28 @@ function Scenario() {
     return(
         <div className="scenario-page">
             <div className="tv-frame" aria-hidden="true">
-                <div className={`tv-display${companySeverity === 'warning' ? ' tv-display_warning' : ''}`}>
-                    <video
-                        className={`tv-video${companySeverity === 'warning' ? ' tv-video_warning' : ''}`}
-                        src={tvVideo}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                    />
+                <div className={`tv-display${companySeverity === 'warning' ? ' tv-display_warning' : companySeverity === 'critical' ? ' tv-display_critical' : ''}`}>
+                    {companySeverity === 'critical' ? (
+                        <img className="tv-camera tv-camera_critical" src={cameraImage} alt="" />
+                    ) : (
+                        <video
+                            className={`tv-video${companySeverity === 'warning' ? ' tv-video_warning' : ''}`}
+                            src={tvVideo}
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                        />
+                    )}
                 </div>
             </div>
+            {companySeverity === 'critical' && (
+                <div className="tv-frame tv-frame_right" aria-hidden="true">
+                    <div className="tv-display tv-display_critical">
+                        <img className="tv-camera tv-camera_critical" src={cameraImage} alt="" />
+                    </div>
+                </div>
+            )}
             <p>THE BOARD MEETING</p>
             <h1>
                 <button
@@ -95,7 +102,6 @@ function Scenario() {
                     <button
                         key={choice.label}
                         type="button"
-                        className={hasDepartmentWarning ? 'answer_glitch' : undefined}
                         onClick={() => handleChoice(choice)}
                     >
                         <span>

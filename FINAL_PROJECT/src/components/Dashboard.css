@@ -21,40 +21,70 @@
     border-width: 4px;
 }
 
+.dashboard_critical {
+    border-color: #c43f6b;
+    border-width: 4px;
+}
+
 .dashboard_glitch {
-    animation: dashboard-glitch 4s steps(1, end) infinite;
+    animation: dashboard-glitch 6s steps(1, end) infinite;
 }
 
 @keyframes dashboard-glitch {
     0%, 92%, 100% {
         translate: 0 0;
-        filter: none;
     }
 
     93% {
         translate: 1px 0;
-        filter: brightness(1.015);
     }
 
     94% {
         translate: -1px 0;
-        filter: brightness(0.99);
     }
 
     95% {
         translate: 0 1px;
-        filter: brightness(1.01);
     }
 
     96% {
         translate: 0 0;
-        filter: none;
+    }
+}
+
+.dashboard_critical_glitch {
+    animation: dashboard-critical-glitch 6s steps(1, end) infinite;
+}
+
+@keyframes dashboard-critical-glitch {
+    0%, 82%, 100% {
+        translate: 0 0;
+    }
+
+    84% {
+        translate: 4px 0;
+    }
+
+    86% {
+        translate: -5px 1px;
+    }
+
+    88% {
+        translate: 3px -1px;
+    }
+
+    90% {
+        translate: -2px 0;
+    }
+
+    92% {
+        translate: 0 0;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .dashboard_glitch,
-    .answer_glitch {
+    .dashboard_critical_glitch {
         animation: none;
     }
 }
@@ -206,7 +236,7 @@ hr {
 }
 
 .outlook_critical{
-    border: 1px solid #ff5d8f;
+    border: 3px solid #ff5d8f;
     background-color: rgba(255, 93, 143, 0.1);
 }
 
