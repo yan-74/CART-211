@@ -94,10 +94,10 @@ function Dashboard({ stats, statsHistory, departmentMessages }) {
                 max: 100,
                 ticks: {
                     color: (context) => {
-                        if (context.tick?.value === 40 && companyStatus.severity === 'warning') {
+                        if (context.tick?.value === 40) {
                             return '#b48600'
                         }
-                        if (context.tick?.value === 20 && companyStatus.severity === 'critical') {
+                        if (context.tick?.value === 20) {
                             return '#c43f6b'
                         }
                         return '#263240'
@@ -106,8 +106,8 @@ function Dashboard({ stats, statsHistory, departmentMessages }) {
                         family: 'VT323',
                         size: 20,
                         weight: (
-                            (context.tick?.value === 40 && companyStatus.severity === 'warning')
-                            || (context.tick?.value === 20 && companyStatus.severity === 'critical')
+                            context.tick?.value === 40
+                            || context.tick?.value === 20
                         ) ? 'bold' : 'normal',
                     }),
                 },
