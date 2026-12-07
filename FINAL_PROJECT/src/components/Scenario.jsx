@@ -4,21 +4,27 @@ import { useContext, useState } from 'react'
 import { GameContext } from './gameContext.js'
 import scenarios from './data/scenarios.js'
 import Dashboard from './Dashboard.jsx'
+import { getCompanyOutlook } from './data/companyStatus.js'
 
 function Scenario() {
     const { scenarioId } = useParams()
     const location = useLocation()
     const navigate = useNavigate()
+
     /* Stores previous scenario ID */
     const [dismissedScenarioId, setDismissedScenarioId] = useState(null)
     const [overlayManuallyOpened, setOverlayManuallyOpened] = useState(false)
+
     /* Show overlay if navigating from previous scenario and not dismissed yet */
     const showOverlay = (
         Boolean(location.state?.showOverlay)
         && dismissedScenarioId !== scenarioId
     ) || overlayManuallyOpened
+
     const game = useContext(GameContext)
     const stats = game.stats
+    const companySeverity = getCompanyOutlook(stats).severity
+    
     const scenario = scenarios[Number(scenarioId) - 1]
     const nextScenarioId = Number(scenarioId) + 1
     /* if next scenario exists, use the id, otherwise go to finish page */
@@ -48,6 +54,9 @@ function Scenario() {
 
     return(
         <div className="scenario-page">
+            <div className="tv-frame" aria-hidden="true">
+                <div className={`tv-display${companySeverity === 'warning' ? ' tv-display_warning' : ''}`} />
+            </div>
             <p>THE BOARD MEETING</p>
             <h1>
                 <button
