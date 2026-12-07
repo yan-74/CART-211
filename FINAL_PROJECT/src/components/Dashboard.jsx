@@ -125,7 +125,7 @@ function Dashboard({ stats, statsHistory, departmentMessages }) {
     ]
 
     return (
-        <div className={`dashboard${hasWarning ? ' dashboard_warning' : ''}`}>
+        <div className={`dashboard${hasWarning ? ' dashboard_warning dashboard_glitch' : ''}`}>
             <div className="dashboard-left">
                 <div className="bar_chart">
                     <p>COMPANY PERFORMANCE</p>

@@ -18,7 +18,45 @@
 
 .dashboard_warning {
     border-color: #d6a00c;
-    border-width: 2px;
+    border-width: 4px;
+}
+
+.dashboard_glitch {
+    animation: dashboard-glitch 4s steps(1, end) infinite;
+}
+
+@keyframes dashboard-glitch {
+    0%, 92%, 100% {
+        translate: 0 0;
+        filter: none;
+    }
+
+    93% {
+        translate: 1px 0;
+        filter: brightness(1.015);
+    }
+
+    94% {
+        translate: -1px 0;
+        filter: brightness(0.99);
+    }
+
+    95% {
+        translate: 0 1px;
+        filter: brightness(1.01);
+    }
+
+    96% {
+        translate: 0 0;
+        filter: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard_glitch,
+    .answer_glitch {
+        animation: none;
+    }
 }
 
 .dashboard-left,
@@ -163,7 +201,7 @@ hr {
 }
 
 .outlook_warning{
-    border: 1px solid #ffc14d;
+    border: 2px solid #ffc14d;
     background-color: rgba(255, 193, 77, 0.1);
 }
 

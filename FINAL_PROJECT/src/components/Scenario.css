@@ -15,11 +15,13 @@
     top: 1rem;
     left: 2rem;
     display: flex;
-    width: 12rem;
-    height: 7.5rem;
+    width: 15rem;
+    height: 10rem;
     box-sizing: border-box;
     border: 2px solid #8997a2;
 }
+
+/* glitch effects inspired from: https://deloughry.co.uk/field-notes/building-glitch-effects-with-css/#crt-scan-lines */
 
 .tv-display {
     position: relative;
@@ -131,6 +133,10 @@
         5px 6px 0 rgba(92, 103, 114, 0.28),
         inset 1px 1px 0 rgba(255, 255, 255, 0.85);
     transform: translateY(-1px);
+}
+
+.scenario-page .answers button.answer_glitch {
+    animation: dashboard-glitch 4s steps(1, end) infinite;
 }
 
 .negative {

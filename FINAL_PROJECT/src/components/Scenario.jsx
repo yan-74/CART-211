@@ -4,7 +4,10 @@ import { useContext, useState } from 'react'
 import { GameContext } from './gameContext.js'
 import scenarios from './data/scenarios.js'
 import Dashboard from './Dashboard.jsx'
-import { getCompanyOutlook } from './data/companyStatus.js'
+import {
+    getCompanyOutlook,
+    getDepartmentSeverities,
+} from './data/companyStatus.js'
 
 function Scenario() {
     const { scenarioId } = useParams()
@@ -24,6 +27,8 @@ function Scenario() {
     const game = useContext(GameContext)
     const stats = game.stats
     const companySeverity = getCompanyOutlook(stats).severity
+    const hasDepartmentWarning = Object.values(getDepartmentSeverities(stats))
+        .some((severity) => severity === 'warning')
     
     const scenario = scenarios[Number(scenarioId) - 1]
     const nextScenarioId = Number(scenarioId) + 1
@@ -80,6 +85,7 @@ function Scenario() {
                     <button
                         key={choice.label}
                         type="button"
+                        className={hasDepartmentWarning ? 'answer_glitch' : undefined}
                         onClick={() => handleChoice(choice)}
                     >
                         <span>
